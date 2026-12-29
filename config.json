@@ -16,8 +16,8 @@
   },
   "feed": {
     "feed_lang": "pl",
-    "feed_publisher_url": "https://github.com/pawlinski07/pawlinski-gtfs",
-    "feed_contact_url": "https://github.com/pawlinski07/pawlinski-gtfs/issues",
+    "feed_publisher_url": "https://github.com/pawlinski07/KolejPleszewskaGTFS",
+    "feed_contact_url": "https://github.com/pawlinski07/KolejPleszewskaGTFS/issues",
     "feed_publisher_name": "pawlinski07"
   },
   "route": {
