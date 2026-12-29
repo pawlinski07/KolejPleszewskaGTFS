@@ -1,0 +1,37 @@
+name: SKPL 317 GTFS
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # codziennie 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Wygeneruj feed od nowa"
+        type: boolean
+        default: false
+  push:
+    paths: ["generator.py", "config.json", ".github/workflows/skpl317.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skpl317
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generuj GTFS
+        run: python generator.py ${{ inputs.force && ' ' || '--if-needed' }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in SKPL_317.zip state.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || { git commit -m "SKPL_317: aktualizacja GTFS"; git push; }
